@@ -25,7 +25,7 @@ Python-приложение, моделирующее конкурентное �
 
 ```bash
 # 1. Клонирование и настройка окружения
-git clone https://github.com/[user]/pricebattle.git
+git clone https://github.com/nocapkenny/price-battles.git
 cd pricebattle
 python -m venv .venv && source .venv/bin/activate  # Linux/macOS
 # .venv\Scripts\activate  # Windows
@@ -107,7 +107,6 @@ pytest
 ✅ Работа LP-солвера и обработка несовместимых ограничений
 ✅ Pydantic-валидация, обработка `422` ошибок, стабильность REST API
 ✅ Покрытие бизнес-логики и маршрутов (`httpx` + `TestClient`)
-
 
 ## 8. API Documentation
 
