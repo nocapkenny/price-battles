@@ -41,19 +41,26 @@ python main.py --api
 ## 5. Структура проекта
 
 ```text
-pricebattle/
+ pricebattle/
 ├── app/
 │   ├── api/routes.py          # FastAPI эндпоинты
 │   ├── core/game_solver.py    # Поиск равновесия Нэша
 │   ├── core/lp_solver.py      # ЛП-оптимизация маржи
 │   ├── models/                # Pydantic-схемы запросов/ответов
+│     └── requests.py          # Pydantic-схема запросов
+│     └── responses.py         # Pydantic-схема ответов
 │   ├── services/price_service.py  # Бизнес-логика
 │   └── utils/validators.py    # Валидация матриц
 ├── config/
 │   └── scenario.yaml          # Демо-сценарии с комментариями
 ├── demo/
-│   └── demo_scenarios.py      # Скрипт автоматической демонстрации
+│   └── demo_scenaries.py      # Скрипт автоматической демонстрации
 ├── tests/                     # Unit & Integration тесты
+│      └── conftest.py         # Фикстуры и настройки тестового окружения
+│      └── test_api.py         # Интеграционные тесты API
+│      └── test_game_solver.py # Unit-тесты солвера для нахождения равновесия Нэша
+│      └── test_lp_solver.py   # Unit-тесты солвера для оптимизации цены
+│      └── test_price_service.py # Unit-тесты общего сервиса игры
 ├── docs/coverage/             # Отчёт pytest-cov (HTML)
 ├── main.py                    # Точка входа (CLI + API)
 ├── pytest.ini                 # Конфигурация тестов
